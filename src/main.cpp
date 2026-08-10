@@ -1,5 +1,6 @@
 #include "converter.hpp"
 #include <iostream>
+#include <limits>
 
 using namespace std;
 
@@ -10,7 +11,17 @@ int main() {
 
     do {
         printMenu();
-        cin >> choice;
+        if (!(cin >> choice)) {
+            if (cin.eof()) {
+                break;
+            }
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Invalid choice. Please try again." << endl;
+            // Reset so the do-while test below does not end the loop.
+            choice = -1;
+            continue;
+        }
 
         if (!isValidMenuChoice(choice)) {
             cout << "Invalid choice. Please try again." << endl;
@@ -23,7 +34,15 @@ int main() {
         }
 
         cout << "Enter value: ";
-        cin >> value;
+        if (!(cin >> value)) {
+            if (cin.eof()) {
+                break;
+            }
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Invalid value. Please enter a number." << endl;
+            continue;
+        }
 
         if (!isValidValueForChoice(choice, value)) {
             cout << "Invalid value for this conversion. Please try again." << endl;
