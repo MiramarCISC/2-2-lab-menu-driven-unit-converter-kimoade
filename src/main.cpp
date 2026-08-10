@@ -13,6 +13,11 @@ int main() {
         printMenu();
 
         if (!(cin >> choice)) {
+            // End of input (Ctrl+D or piped input): stop instead of looping forever.
+            if (cin.eof()) {
+                break;
+            }
+
             cout << "Invalid choice. Please try again." << endl;
 
             cin.clear();
@@ -33,8 +38,12 @@ int main() {
         cout << "Enter value: ";
 
         if (!(cin >> value)) {
-            cout << "Invalid value for this conversion. Please try again."
-                 << endl;
+            // End of input (Ctrl+D or piped input): stop instead of looping forever.
+            if (cin.eof()) {
+                break;
+            }
+
+            cout << "Invalid value: please enter a number." << endl;
 
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
